@@ -1,0 +1,268 @@
+import type { QuestionDefinition } from "@/types/drti";
+
+export const questions: QuestionDefinition[] = [
+  {
+    id: 1,
+    module: "A",
+    prompt: "你刚到卡塞尔学院，公共区域突然起了冲突，你更可能：",
+    options: [
+      { id: "A", text: "直接上前控场，让大家先听我的", scores: ["F", "C"] },
+      { id: "B", text: "先不露面，绕到关键位置再出手", scores: ["F", "V"] },
+      { id: "C", text: "先看清双方关系，再自然接管局面", scores: ["T", "C"] },
+      { id: "D", text: "站到一边观察，等看透动机后再行动", scores: ["T", "V"] },
+    ],
+  },
+  {
+    id: 2,
+    module: "A",
+    prompt: "自由一日打响的第一分钟，你更倾向：",
+    options: [
+      { id: "A", text: "冲到最前面争旗，先把气势打出来", scores: ["F", "C"] },
+      { id: "B", text: "先潜入侧翼或后方，打别人没防到的点", scores: ["F", "V"] },
+      { id: "C", text: "观察场面，等最合适的时候公开站队", scores: ["T", "C"] },
+      { id: "D", text: "先掌握地图、路线和双方节奏，再决定怎么动", scores: ["T", "V"] },
+    ],
+  },
+  {
+    id: 3,
+    module: "A",
+    prompt: "第一次参加学生会或狮心会活动时，你通常会：",
+    options: [
+      { id: "A", text: "主动发言，让别人迅速记住我", scores: ["F", "C"] },
+      { id: "B", text: "先找最关键的几个人建立隐性联系", scores: ["F", "V"] },
+      { id: "C", text: "听一会儿再发言，用稳妥方式进入核心圈", scores: ["T", "C"] },
+      { id: "D", text: "先旁听和观察，确认这群人值不值得深交", scores: ["T", "V"] },
+    ],
+  },
+  {
+    id: 4,
+    module: "A",
+    prompt: "在东京执行任务时，到了完全陌生的地盘，你更像：",
+    options: [
+      { id: "A", text: "先把话语权拿到手，再谈别的", scores: ["F", "C"] },
+      { id: "B", text: "先摸清暗线、人脉和潜规则", scores: ["F", "V"] },
+      { id: "C", text: "先适应环境，再找合适身份进入局面", scores: ["T", "C"] },
+      { id: "D", text: "先把信息拼完整，不急着暴露自己", scores: ["T", "V"] },
+    ],
+  },
+  {
+    id: 5,
+    module: "A",
+    prompt: "你发现一条可能与龙王有关的重要线索时，你会：",
+    options: [
+      { id: "A", text: "第一时间公开推动调查，逼局势转起来", scores: ["F", "C"] },
+      { id: "B", text: "先把线索藏起来，自己顺着往下挖", scores: ["F", "V"] },
+      { id: "C", text: "先和可信的人核实，再决定是否启动行动", scores: ["T", "C"] },
+      { id: "D", text: "先继续观察，看这条线索是不是别人故意放出来的", scores: ["T", "V"] },
+    ],
+  },
+  {
+    id: 6,
+    module: "A",
+    prompt: "团队陷入僵局，大家都不拍板时，你更可能：",
+    options: [
+      { id: "A", text: "直接站出来定方向", scores: ["F", "C"] },
+      { id: "B", text: "表面不抢话，私下推动真正关键的一步", scores: ["F", "V"] },
+      { id: "C", text: "先总结现状，再把大家稳稳带到同一页", scores: ["T", "C"] },
+      { id: "D", text: "先让所有人暴露真实想法，再决定是否介入", scores: ["T", "V"] },
+    ],
+  },
+  {
+    id: 7,
+    module: "B",
+    prompt: "执行部命令和你在乎的人发生冲突时，你更可能：",
+    options: [
+      { id: "A", text: "先执行命令，之后自己承担后果", scores: ["F", "O"] },
+      { id: "B", text: "立刻转向保护那个人，先救下来再说", scores: ["F", "W"] },
+      { id: "C", text: "先评估局势，尽量在不违背命令的前提下处理", scores: ["T", "O"] },
+      { id: "D", text: "先弄清对方真正需要什么，再决定站哪边", scores: ["T", "W"] },
+    ],
+  },
+  {
+    id: 8,
+    module: "B",
+    prompt: "一个高风险计划能大幅提高成功率，但违反程序，你会：",
+    options: [
+      { id: "A", text: "只要任务需要，我会直接推进", scores: ["F", "O"] },
+      { id: "B", text: "只要能保护重要的人，我会直接推进", scores: ["F", "W"] },
+      { id: "C", text: "先确认是否真的有必要破例", scores: ["T", "O"] },
+      { id: "D", text: "先确认这会不会伤到某个具体的人", scores: ["T", "W"] },
+    ],
+  },
+  {
+    id: 9,
+    module: "B",
+    prompt: "你得知一个真相，一旦公开会伤害某人，但不公开会影响任务，你会：",
+    options: [
+      { id: "A", text: "该说就说，任务优先", scores: ["F", "O"] },
+      { id: "B", text: "先替那个人扛一下，别让伤害立刻落下去", scores: ["F", "W"] },
+      { id: "C", text: "先判断公开的时机和范围，尽量合规处理", scores: ["T", "O"] },
+      { id: "D", text: "先看那个人能不能承受，再决定是否说出口", scores: ["T", "W"] },
+    ],
+  },
+  {
+    id: 10,
+    module: "B",
+    prompt: "真正要你下决定的时刻，你最先问自己的通常是：",
+    options: [
+      { id: "A", text: "“现在该做的事是什么？”", scores: ["F", "O"] },
+      { id: "B", text: "“我最不想失去谁？”", scores: ["F", "W"] },
+      { id: "C", text: "“这一步会不会破坏整体秩序？”", scores: ["T", "O"] },
+      { id: "D", text: "“这一步会不会辜负我心里的人？”", scores: ["T", "W"] },
+    ],
+  },
+  {
+    id: 11,
+    module: "B",
+    prompt: "有人请求你帮忙隐瞒一件会影响全队的事，你会：",
+    options: [
+      { id: "A", text: "如果影响任务，我会立即处理", scores: ["F", "O"] },
+      { id: "B", text: "如果对方是我重要的人，我会先站他那边", scores: ["F", "W"] },
+      { id: "C", text: "先判断这件事是否真的越过底线", scores: ["T", "O"] },
+      { id: "D", text: "先听对方为什么这么做，再决定是否帮他", scores: ["T", "W"] },
+    ],
+  },
+  {
+    id: 12,
+    module: "B",
+    prompt: "面对可能改变命运的一战，你更像：",
+    options: [
+      { id: "A", text: "先动手，把该完成的完成", scores: ["F", "O"] },
+      { id: "B", text: "先护住最重要的人，再谈胜负", scores: ["F", "W"] },
+      { id: "C", text: "先校准规则、时机和代价", scores: ["T", "O"] },
+      { id: "D", text: "先确认这一战对“我在乎的东西”意味着什么", scores: ["T", "W"] },
+    ],
+  },
+  {
+    id: 13,
+    module: "C",
+    prompt: "在一个临时小队里，你最自然会担任：",
+    options: [
+      { id: "A", text: "台前指挥，分工明确，把事情推完", scores: ["C", "B"] },
+      { id: "B", text: "台前带气氛和方向，让大家相信这事能成", scores: ["C", "D"] },
+      { id: "C", text: "幕后执行，补位、清障、把细活做实", scores: ["V", "B"] },
+      { id: "D", text: "幕后观察和设计策略，负责看穿全局", scores: ["V", "D"] },
+    ],
+  },
+  {
+    id: 14,
+    module: "C",
+    prompt: "要做一场学院内部汇报，你更倾向：",
+    options: [
+      { id: "A", text: "直接上台讲清楚结论和行动方案", scores: ["C", "B"] },
+      { id: "B", text: "上台把故事、愿景和意义讲出来", scores: ["C", "D"] },
+      { id: "C", text: "不抢台前，但把材料和执行细节全部做扎实", scores: ["V", "B"] },
+      { id: "D", text: "不一定要出面，但会把逻辑结构设计得很漂亮", scores: ["V", "D"] },
+    ],
+  },
+  {
+    id: 15,
+    module: "C",
+    prompt: "遇到复杂谜题或尼伯龙根式异常空间时，你更像：",
+    options: [
+      { id: "A", text: "先组织人手逐步试错，快速排查", scores: ["C", "B"] },
+      { id: "B", text: "先讲出一种大胆猜想，带着大家试一条新路", scores: ["C", "D"] },
+      { id: "C", text: "自己默默去验证最关键的那几步", scores: ["V", "B"] },
+      { id: "D", text: "先在脑中把图景拼完整，再决定从哪一步切入", scores: ["V", "D"] },
+    ],
+  },
+  {
+    id: 16,
+    module: "C",
+    prompt: "你更希望别人因为哪一点需要你：",
+    options: [
+      { id: "A", text: "“有你在，这事能推进。”", scores: ["C", "B"] },
+      { id: "B", text: "“有你在，大家就有方向感。”", scores: ["C", "D"] },
+      { id: "C", text: "“有你在，细节不会掉链子。”", scores: ["V", "B"] },
+      { id: "D", text: "“有你在，复杂问题能被看明白。”", scores: ["V", "D"] },
+    ],
+  },
+  {
+    id: 17,
+    module: "C",
+    prompt: "当团队意见分裂时，你更可能：",
+    options: [
+      { id: "A", text: "站出来收束争论，直接形成方案", scores: ["C", "B"] },
+      { id: "B", text: "先把大家带回同一个愿景，再往下谈", scores: ["C", "D"] },
+      { id: "C", text: "不多说，先把能做的部分悄悄做掉", scores: ["V", "B"] },
+      { id: "D", text: "先找出真正的分歧点，再设计一个让所有人能接受的框架", scores: ["V", "D"] },
+    ],
+  },
+  {
+    id: 18,
+    module: "C",
+    prompt: "如果要做一份长期计划，你通常会：",
+    options: [
+      { id: "A", text: "先定里程碑和时间表", scores: ["C", "B"] },
+      { id: "B", text: "先定想要抵达的画面和意义", scores: ["C", "D"] },
+      { id: "C", text: "先拆最难落地的部分，逐个解决", scores: ["V", "B"] },
+      { id: "D", text: "先想清楚逻辑、结构和隐藏变量", scores: ["V", "D"] },
+    ],
+  },
+  {
+    id: 19,
+    module: "D",
+    prompt: "你更难拒绝哪一种请求：",
+    options: [
+      { id: "A", text: "“这件事没人做，但必须有人做。”", scores: ["O", "B"] },
+      { id: "B", text: "“这件事很重要，我相信你能把它做成。”", scores: ["O", "D"] },
+      { id: "C", text: "“我现在真的需要你帮我一下。”", scores: ["W", "B"] },
+      { id: "D", text: "“只有你能懂我为什么想这么做。”", scores: ["W", "D"] },
+    ],
+  },
+  {
+    id: 20,
+    module: "D",
+    prompt: "重要的人状态很差时，你更可能：",
+    options: [
+      { id: "A", text: "先替他把眼前的问题处理掉", scores: ["O", "B"] },
+      { id: "B", text: "先帮他重新找到能撑下去的理由", scores: ["O", "D"] },
+      { id: "C", text: "直接陪在身边，替他挡掉现实压力", scores: ["W", "B"] },
+      { id: "D", text: "先理解他心里最深的那个结，再慢慢陪他走出来", scores: ["W", "D"] },
+    ],
+  },
+  {
+    id: 21,
+    module: "D",
+    prompt: "你发现队友犯了一个严重错误时，你第一反应更像：",
+    options: [
+      { id: "A", text: "先补救，把损失压到最小", scores: ["O", "B"] },
+      { id: "B", text: "先想怎么修正整个方向，避免以后再出同类问题", scores: ["O", "D"] },
+      { id: "C", text: "先站到队友这边，一起把眼前难关过了", scores: ["W", "B"] },
+      { id: "D", text: "先问清他为什么会这么做，再决定怎么帮", scores: ["W", "D"] },
+    ],
+  },
+  {
+    id: 22,
+    module: "D",
+    prompt: "面对一段注定代价很高的关系，你更可能：",
+    options: [
+      { id: "A", text: "只要该承担，我就承担", scores: ["O", "B"] },
+      { id: "B", text: "我会认真想它是否值得我长期守住", scores: ["O", "D"] },
+      { id: "C", text: "我会立刻为对方做点什么", scores: ["W", "B"] },
+      { id: "D", text: "我会先确认这是不是我真正放不下的感情", scores: ["W", "D"] },
+    ],
+  },
+  {
+    id: 23,
+    module: "D",
+    prompt: "你对“变强”的理解更接近：",
+    options: [
+      { id: "A", text: "关键时刻能把事办成", scores: ["O", "B"] },
+      { id: "B", text: "能守住自己的原则和长期目标", scores: ["O", "D"] },
+      { id: "C", text: "能保护想保护的人", scores: ["W", "B"] },
+      { id: "D", text: "能不背叛自己最真实的内心", scores: ["W", "D"] },
+    ],
+  },
+  {
+    id: 24,
+    module: "D",
+    prompt: "如果你有一次改变过去的机会，你更想：",
+    options: [
+      { id: "A", text: "修正一个导致巨大后果的错误决定", scores: ["O", "B"] },
+      { id: "B", text: "挽回一条曾经走偏的人生路线", scores: ["O", "D"] },
+      { id: "C", text: "救下一个自己舍不得失去的人", scores: ["W", "B"] },
+      { id: "D", text: "回到那个改变你一生的人或瞬间", scores: ["W", "D"] },
+    ],
+  },
+];
