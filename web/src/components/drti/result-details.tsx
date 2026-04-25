@@ -1,11 +1,11 @@
-import type { ResultTypeDefinition } from "@/types/drti";
+﻿import type { ResultTypeDefinition } from "@/types/drti";
 
 export function ResultDetails({ result }: { result: ResultTypeDefinition }) {
   return (
     <section className="space-y-6">
-      <div className="border border-zinc-800 bg-slate-900/70 p-6">
-        <h2 className="text-lg font-medium">人格侧写</h2>
-        <div className="mt-4 space-y-4 text-sm leading-7 text-zinc-300">
+      <div className="ritual-panel px-6 py-6 sm:px-8">
+        <h2 className="text-xl font-semibold text-zinc-50">人格侧写</h2>
+        <div className="mt-4 space-y-4 text-base leading-8 text-zinc-200">
           {result.fullDescription.split("\n\n").map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -20,11 +20,11 @@ export function ResultDetails({ result }: { result: ResultTypeDefinition }) {
           ["社交风格", result.socialStyle],
           ["恋爱风格", result.romanceStyle],
         ].map(([label, value]) => (
-          <div key={label} className="border border-zinc-800 bg-slate-900/70 p-4">
-            <dt className="text-xs uppercase tracking-[0.3em] text-zinc-500">
+          <div key={label} className="ritual-panel px-5 py-4">
+            <dt className="ritual-display text-xs tracking-[0.34em] text-[color:var(--gold-bright)]/72">
               {label}
             </dt>
-            <dd className="mt-2 text-sm leading-6 text-zinc-200">{value}</dd>
+            <dd className="mt-3 text-base leading-7 text-zinc-100">{value}</dd>
           </div>
         ))}
       </dl>

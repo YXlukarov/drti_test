@@ -1,4 +1,4 @@
-﻿import { render, screen, waitFor } from "@testing-library/react";
+﻿import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -8,6 +8,7 @@ describe("TestShell", () => {
   afterEach(() => {
     window.localStorage.clear();
     vi.restoreAllMocks();
+    vi.useRealTimers();
   });
 
   it("keeps the next action disabled until an answer is selected", async () => {
@@ -25,6 +26,54 @@ describe("TestShell", () => {
     );
 
     expect(nextButton).toBeEnabled();
+  });
+
+  it("auto-advances after selecting an answer before question 24", async () => {
+    vi.useFakeTimers();
+
+    render(<TestShell />);
+
+    act(() => {
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: "选择 A：直接上前控场，让大家先听我的",
+        }),
+      );
+      vi.advanceTimersByTime(200);
+    });
+
+    expect(screen.getByText("2 / 24")).toBeInTheDocument();
+  });
+
+  it("keeps the final answer on question 24 until the user submits the result", async () => {
+    vi.useFakeTimers();
+
+    render(<TestShell />);
+
+    for (let index = 1; index < 24; index += 1) {
+      act(() => {
+        fireEvent.click(
+          screen.getAllByRole("button", {
+            name: /选择 A：|选择 B：|选择 C：|选择 D：/,
+          })[0],
+        );
+        vi.advanceTimersByTime(200);
+      });
+    }
+
+    expect(screen.getByText("24 / 24")).toBeInTheDocument();
+
+    act(() => {
+      fireEvent.click(
+        screen.getAllByRole("button", {
+          name: /选择 A：|选择 B：|选择 C：|选择 D：/,
+        })[0],
+      );
+      vi.advanceTimersByTime(200);
+    });
+
+    expect(screen.getByText("24 / 24")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "查看结果" })).toBeEnabled();
   });
 
   it("restores an unfinished session before writing a new snapshot", async () => {
@@ -53,5 +102,37 @@ describe("TestShell", () => {
 
     expect(nextButton.parentElement).toHaveClass("sticky");
     expect(nextButton.parentElement).toHaveClass("bottom-0");
+  });
+
+  it("lets users go back, change an answer, and auto-advance again", async () => {
+    vi.useFakeTimers();
+    const user = userEvent.setup();
+
+    render(<TestShell />);
+
+    act(() => {
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: "选择 A：直接上前控场，让大家先听我的",
+        }),
+      );
+      vi.advanceTimersByTime(200);
+    });
+
+    expect(screen.getByText("2 / 24")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "上一题" }));
+    expect(screen.getByText("1 / 24")).toBeInTheDocument();
+
+    act(() => {
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: "选择 B：先不露面，绕到关键位置再出手",
+        }),
+      );
+      vi.advanceTimersByTime(200);
+    });
+
+    expect(screen.getByText("2 / 24")).toBeInTheDocument();
   });
 });

@@ -18,12 +18,12 @@ export default async function ResultPage({
 
   if (!result) {
     return (
-      <main className="min-h-screen bg-slate-950 px-6 py-12 text-zinc-100">
-        <div className="mx-auto max-w-md border border-zinc-800 bg-slate-900/80 p-6">
-          <p className="text-sm text-zinc-300">请先完成测试。</p>
+      <main className="page-reveal min-h-screen px-6 py-12 text-zinc-100">
+        <div className="ritual-panel mx-auto max-w-md px-6 py-6">
+          <p className="text-base leading-7 text-zinc-200">请先完成测试。</p>
           <Link
             href="/test"
-            className="mt-4 inline-flex h-11 items-center justify-center border border-amber-500 px-4 text-sm text-amber-100"
+            className="mt-5 inline-flex h-12 items-center justify-center border border-[color:var(--gold)] px-4 text-base font-medium text-[color:var(--gold-bright)]"
           >
             返回测试
           </Link>
@@ -33,15 +33,15 @@ export default async function ResultPage({
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 px-6 py-12 text-zinc-100">
-      <div className="mx-auto max-w-3xl space-y-8">
+    <main className="page-reveal min-h-screen px-6 py-10 text-zinc-100 sm:px-8 sm:py-12">
+      <div className="mx-auto max-w-5xl space-y-8">
         <ResultHero result={result} />
         <ResultDetails result={result} />
         <ArchivePoster result={result} />
         <PosterActions code={result.code} />
         <Link
           href="/test"
-          className="inline-flex h-11 items-center justify-center border border-zinc-700 px-4 text-sm text-zinc-200"
+          className="inline-flex h-12 items-center justify-center border border-zinc-700 px-4 text-base text-zinc-200"
         >
           重新测试
         </Link>

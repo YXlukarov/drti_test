@@ -1,30 +1,34 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { toPng } from "html-to-image";
 
-import { buildPosterFileName } from "@/lib/drti/poster";
+import { buildPosterFileName, DRTI_EXPORT_POSTER_ID } from "@/lib/drti/poster";
 
 export function PosterActions({ code }: { code: string }) {
   const [error, setError] = useState<string | null>(null);
 
   async function handleGeneratePoster() {
-    const node = document.getElementById("drti-poster");
+    const node = document.getElementById(DRTI_EXPORT_POSTER_ID);
 
     if (!node) {
-      setError("海报节点未找到，请稍后重试。");
+      setError("完整海报画布未找到，请稍后重试。");
       return;
     }
 
     try {
-      const dataUrl = await toPng(node, { cacheBust: true, pixelRatio: 2 });
+      const dataUrl = await toPng(node, {
+        cacheBust: true,
+        pixelRatio: 2,
+        backgroundColor: "#090b11",
+      });
       const link = document.createElement("a");
       link.href = dataUrl;
       link.download = buildPosterFileName(code);
       link.click();
       setError(null);
     } catch {
-      setError("海报生成失败，请稍后重试。");
+      setError("海报生成失败，请稍后再试。");
     }
   }
 
@@ -32,7 +36,7 @@ export function PosterActions({ code }: { code: string }) {
     <div className="space-y-3">
       <button
         type="button"
-        className="h-12 w-full border border-amber-500 bg-amber-500/10 text-sm font-medium text-amber-100"
+        className="h-14 w-full border border-[color:var(--gold)] bg-[color:var(--blood-soft)] px-5 text-base font-semibold text-[color:var(--gold-bright)]"
         onClick={handleGeneratePoster}
       >
         生成档案海报

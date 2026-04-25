@@ -15,6 +15,17 @@ describe("ResultPage", () => {
     expect(screen.getAllByText("命运操盘手").length).toBeGreaterThan(0);
   });
 
+  it("renders the new bilingual title block for a completed result", async () => {
+    const page = await ResultPage({
+      searchParams: Promise.resolve({ code: "FVWD" }),
+    });
+
+    render(page);
+
+    expect(screen.getAllByText("Cassell Sealed Archive").length).toBeGreaterThan(0);
+    expect(screen.getByText("人格型号")).toBeInTheDocument();
+  });
+
   it("falls back to the test route when the code is not a known result type", async () => {
     const page = await ResultPage({
       searchParams: Promise.resolve({ code: "__proto__" }),

@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { questions } from "@/data/drti";
 import { calculateResult, type AnswerMap } from "@/lib/drti/scoring";
@@ -14,6 +14,8 @@ import { clearSession, loadSession, saveSession } from "@/lib/drti/storage";
 import { AnswerOption } from "./answer-option";
 import { ProgressBar } from "./progress-bar";
 
+const AUTO_ADVANCE_DELAY_MS = 180;
+
 export function TestShell({
   onComplete,
 }: {
@@ -22,6 +24,7 @@ export function TestShell({
   const [currentQuestionId, setCurrentQuestionId] = useState(1);
   const [answers, setAnswers] = useState<AnswerMap>({});
   const [isRestored, setIsRestored] = useState(false);
+  const advanceTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const session = loadSession();
@@ -44,21 +47,37 @@ export function TestShell({
     saveSession({ answers, currentQuestionId });
   }, [answers, currentQuestionId, isRestored]);
 
+  useEffect(() => {
+    return () => {
+      if (advanceTimerRef.current !== null) {
+        window.clearTimeout(advanceTimerRef.current);
+      }
+    };
+  }, []);
+
   const question = useMemo(
     () => questions.find((item) => item.id === currentQuestionId) ?? questions[0],
     [currentQuestionId],
   );
 
   const selected = answers[currentQuestionId];
+  const isLastQuestion = currentQuestionId === questions.length;
 
   if (!isRestored) {
     return (
-      <main className="min-h-screen bg-slate-950 px-6 py-8 text-zinc-100">
-        <section className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center justify-center border border-[color:var(--gold)]/20 bg-[color:var(--panel)] px-6 text-sm text-zinc-400 backdrop-blur-sm">
+      <main className="page-reveal min-h-screen px-6 py-8 text-zinc-100 sm:px-8">
+        <section className="ritual-panel mx-auto flex min-h-[calc(100vh-4rem)] max-w-xl items-center justify-center px-6 text-base text-zinc-300">
           正在读取学院档案...
         </section>
       </main>
     );
+  }
+
+  function clearPendingAdvance() {
+    if (advanceTimerRef.current !== null) {
+      window.clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
   }
 
   function handleNext() {
@@ -66,7 +85,9 @@ export function TestShell({
       return;
     }
 
-    if (currentQuestionId === questions.length) {
+    clearPendingAdvance();
+
+    if (isLastQuestion) {
       const result = calculateResult(answers);
       clearSession();
       onComplete?.(result.code);
@@ -76,55 +97,82 @@ export function TestShell({
     setCurrentQuestionId(getNextQuestionId(currentQuestionId));
   }
 
+  function handleSelect(optionId: "A" | "B" | "C" | "D") {
+    clearPendingAdvance();
+
+    setAnswers((previous) => ({
+      ...previous,
+      [question.id]: optionId,
+    }));
+
+    if (isLastQuestion) {
+      return;
+    }
+
+    advanceTimerRef.current = window.setTimeout(() => {
+      setCurrentQuestionId((value) => getNextQuestionId(value));
+      advanceTimerRef.current = null;
+    }, AUTO_ADVANCE_DELAY_MS);
+  }
+
   return (
-    <main className="min-h-screen bg-slate-950 px-6 py-8 text-zinc-100">
-      <section className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md flex-col">
-        <div className="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-zinc-400">
-          <span>Question {question.id.toString().padStart(2, "0")}</span>
-          <span>
-            {question.id} / {questions.length}
-          </span>
-        </div>
-        <div className="mt-4">
-          <ProgressBar current={question.id} total={questions.length} />
+    <main className="page-reveal min-h-screen px-6 py-8 text-zinc-100 sm:px-8">
+      <section className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-xl flex-col">
+        <div className="ritual-panel px-5 py-5 sm:px-6">
+          <div className="flex items-center justify-between gap-3 text-sm tracking-[0.28em] text-zinc-400 uppercase">
+            <span className="ritual-display">Question {question.id.toString().padStart(2, "0")}</span>
+            <span className="text-xs tracking-[0.24em] text-zinc-500">
+              {question.id} / {questions.length}
+            </span>
+          </div>
+          <div className="mt-4">
+            <ProgressBar current={question.id} total={questions.length} />
+          </div>
         </div>
 
-        <div className="mt-8 flex-1">
-          <h1 className="text-2xl font-semibold leading-10">{question.prompt}</h1>
-          <div className="mt-8 space-y-3">
+        <div className="mt-5 flex-1 ritual-panel px-5 py-7 sm:px-6 sm:py-8">
+          <p className="ritual-display text-xs tracking-[0.38em] text-[color:var(--gold-bright)]/72">
+            龙血问卷 / 当前题组 {question.module}
+          </p>
+          <h1 className="mt-5 text-[1.9rem] font-semibold leading-[1.35] text-zinc-50 sm:text-[2.15rem]">
+            {question.prompt}
+          </h1>
+          <p className="mt-4 text-base leading-8 text-zinc-300">
+            选择最贴近你直觉的一项。前 23 题会自动进入下一题，最后一题由你手动确认结果。
+          </p>
+
+          <div className="mt-8 space-y-4">
             {question.options.map((option) => (
               <AnswerOption
                 key={option.id}
                 id={option.id}
                 text={option.text}
                 selected={selected === option.id}
-                onSelect={() =>
-                  setAnswers((previous) => ({
-                    ...previous,
-                    [question.id]: option.id,
-                  }))
-                }
+                onSelect={() => handleSelect(option.id)}
               />
             ))}
           </div>
         </div>
 
-        <div className="sticky bottom-0 mt-8 flex gap-3 bg-slate-950/95 py-4 backdrop-blur-sm">
+        <div className="sticky bottom-0 mt-6 flex gap-3 bg-[linear-gradient(180deg,rgba(8,10,16,0),rgba(8,10,16,0.98)_30%)] py-4 backdrop-blur-sm">
           <button
             type="button"
-            className="h-12 flex-1 border border-zinc-800 text-sm text-zinc-300 disabled:opacity-50"
+            className="h-14 flex-1 border border-zinc-800 bg-[rgba(10,12,19,0.88)] text-base text-zinc-200 disabled:opacity-45"
             disabled={currentQuestionId === 1}
-            onClick={() => setCurrentQuestionId(getPreviousQuestionId(currentQuestionId))}
+            onClick={() => {
+              clearPendingAdvance();
+              setCurrentQuestionId(getPreviousQuestionId(currentQuestionId));
+            }}
           >
             上一题
           </button>
           <button
             type="button"
-            className="h-12 flex-1 border border-amber-500 bg-amber-500/10 text-sm text-amber-100 disabled:cursor-not-allowed disabled:border-zinc-800 disabled:bg-transparent disabled:text-zinc-500"
+            className="h-14 flex-1 border border-[color:var(--gold)] bg-[color:var(--blood-soft)] text-base font-semibold text-[color:var(--gold-bright)] disabled:cursor-not-allowed disabled:border-zinc-800 disabled:bg-[rgba(10,12,19,0.88)] disabled:text-zinc-500"
             disabled={!isQuestionAnswered(answers, currentQuestionId)}
             onClick={handleNext}
           >
-            {currentQuestionId === questions.length ? "查看结果" : "下一题"}
+            {isLastQuestion ? "查看结果" : selected ? "即将进入下一题" : "下一题"}
           </button>
         </div>
       </section>

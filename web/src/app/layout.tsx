@@ -1,5 +1,23 @@
+﻿import localFont from "next/font/local";
 import type { Metadata } from "next";
 import "./globals.css";
+
+const drtiDisplay = localFont({
+  src: [
+    {
+      path: "../../public/fonts/arial-narrow-regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/arial-narrow-bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-drti-display",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "DRTI | 卡塞尔学院人格档案测试",
@@ -13,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className={`${drtiDisplay.variable} min-h-full`}>{children}</body>
     </html>
   );
 }

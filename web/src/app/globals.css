@@ -1,40 +1,174 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
-  --background: #090d14;
-  --foreground: #f1efe7;
-  --panel: rgba(13, 18, 28, 0.88);
-  --muted: #a7abb4;
-  --gold: #bfa36a;
-  --red: #7f2333;
+  --obsidian: #080a10;
+  --obsidian-soft: #10141d;
+  --foreground: #f4efe3;
+  --muted: #b8ae9a;
+  --gold: #c8a56d;
+  --gold-bright: #ebd2a0;
+  --blood: #7c1627;
+  --blood-soft: rgba(124, 22, 39, 0.2);
+  --panel: rgba(9, 13, 22, 0.76);
+  --panel-strong: rgba(8, 10, 16, 0.9);
+  --line: rgba(210, 171, 108, 0.28);
+  --noise: url("/textures/obsidian-scale.svg");
+  --halo: url("/textures/blood-halo.svg");
+  --crack: url("/textures/gold-crack.svg");
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--obsidian);
   --color-foreground: var(--foreground);
   --font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 }
 
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--obsidian);
+}
+
 body {
+  min-height: 100vh;
   background:
-    radial-gradient(circle at top, rgba(127, 35, 51, 0.14), transparent 30%),
-    linear-gradient(180deg, #0a0f18 0%, #090d14 100%);
+    radial-gradient(circle at top, rgba(168, 28, 48, 0.18), transparent 30%),
+    linear-gradient(180deg, #100d15 0%, #090b11 52%, #07090d 100%);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.72;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  z-index: -2;
+}
+
+body::before {
+  background-image: var(--noise), var(--halo);
+  background-size: cover, cover;
+  background-position: center, center top;
+  mix-blend-mode: screen;
+  opacity: 0.34;
+}
+
+body::after {
+  background-image: var(--crack);
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: screen;
+  opacity: 0.12;
+  z-index: -1;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+dt {
+  margin: 0;
 }
 
 a,
 button {
   transition:
-    color 160ms ease,
-    border-color 160ms ease,
-    background-color 160ms ease,
-    opacity 160ms ease,
-    transform 160ms ease;
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 button:active,
 a:active {
   transform: translateY(1px);
+}
+
+::selection {
+  background: rgba(200, 165, 109, 0.32);
+}
+
+.ritual-panel {
+  background:
+    linear-gradient(180deg, rgba(13, 17, 27, 0.92) 0%, rgba(9, 12, 19, 0.84) 100%),
+    var(--noise);
+  background-size: cover;
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 234, 199, 0.05), 0 20px 60px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+}
+
+.ritual-display {
+  font-family: var(--font-drti-display), "Arial Narrow", Impact, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ritual-chip {
+  border: 1px solid rgba(255, 233, 196, 0.14);
+  background: rgba(15, 20, 30, 0.72);
+}
+
+.ritual-heading {
+  font-size: clamp(1.85rem, 5vw, 2.6rem);
+  line-height: 1.24;
+}
+
+.page-reveal {
+  animation: pageReveal 420ms ease-out;
+}
+
+.hero-reveal {
+  animation: heroReveal 560ms ease-out;
+}
+
+.option-hit {
+  animation: optionHit 180ms ease-out;
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes optionHit {
+  from {
+    box-shadow: 0 0 0 rgba(232, 202, 153, 0);
+  }
+
+  to {
+    box-shadow: 0 0 0 1px rgba(232, 202, 153, 0.2), 0 0 34px rgba(141, 23, 43, 0.28);
+  }
 }
