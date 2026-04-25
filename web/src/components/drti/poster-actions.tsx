@@ -36,7 +36,7 @@ export function PosterActions({ code }: { code: string }) {
     <div className="space-y-3">
       <button
         type="button"
-        className="h-14 w-full border border-[color:var(--gold)] bg-[color:var(--blood-soft)] px-5 text-base font-semibold text-[color:var(--gold-bright)]"
+        className="h-14 w-full rounded-[1.4rem] border border-[color:var(--gold)] bg-[color:var(--blood-soft)] px-5 text-base font-semibold text-[color:var(--gold-bright)]"
         onClick={handleGeneratePoster}
       >
         生成档案海报

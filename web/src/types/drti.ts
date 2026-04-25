@@ -47,8 +47,11 @@ export interface ResultTypeDefinition {
   summary: string[];
   fullDescription: string;
   representativeCharacter: string;
+  representativeQuote: string;
   kotodama: string;
   academyTendency: string;
   socialStyle: string;
   romanceStyle: string;
+  similarTypes: TypeCode[];
+  oppositeTypes: TypeCode[];
 }

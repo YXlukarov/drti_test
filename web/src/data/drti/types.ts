@@ -1,6 +1,9 @@
 import type { ResultTypeDefinition, TypeCode } from "@/types/drti";
 
-export const resultTypes: ResultTypeDefinition[] = [
+const baseResultTypes: Omit<
+  ResultTypeDefinition,
+  "representativeQuote" | "similarTypes" | "oppositeTypes"
+>[] = [
   {
     code: "FCOB",
     name: "王座领袖",
@@ -274,6 +277,102 @@ export const resultTypes: ResultTypeDefinition[] = [
     romanceStyle: "会先在心里喜欢很久，容易停留在“我懂你，但未必说出口”",
   },
 ];
+
+const resultTypeMeta: Record<
+  TypeCode,
+  Pick<
+    ResultTypeDefinition,
+    "representativeQuote" | "similarTypes" | "oppositeTypes"
+  >
+> = {
+  FCOB: {
+    representativeQuote: "凡王之血，必以剑终。",
+    similarTypes: ["FCOD", "TCOB", "FVOB"],
+    oppositeTypes: ["TCWD", "TCWB", "TVWD"],
+  },
+  FCOD: {
+    representativeQuote: "秘党从不宽恕龙类。",
+    similarTypes: ["FCOB", "TVOB", "TCOD"],
+    oppositeTypes: ["FCWB", "TCWD", "TVWB"],
+  },
+  FCWB: {
+    representativeQuote: "跟我走。",
+    similarTypes: ["FCWD", "TCWB", "TVWB"],
+    oppositeTypes: ["TVOB", "FVOB", "TCOB"],
+  },
+  FCWD: {
+    representativeQuote: "哥哥，带我走吧。",
+    similarTypes: ["FCWB", "TCWD", "TVWD"],
+    oppositeTypes: ["TVOB", "FVOB", "TCOB"],
+  },
+  FVOB: {
+    representativeQuote: "每个人都可以是屠龙者。",
+    similarTypes: ["FVOD", "TVOB", "FCOB"],
+    oppositeTypes: ["FCWD", "TCWD", "TVWD"],
+  },
+  FVOD: {
+    representativeQuote: "我会跟你走。",
+    similarTypes: ["FVOB", "TCOD", "TVOD"],
+    oppositeTypes: ["FCWB", "FVWB", "TVWB"],
+  },
+  FVWB: {
+    representativeQuote: "你们都不懂我。",
+    similarTypes: ["TVWB", "FCWB", "FVWD"],
+    oppositeTypes: ["TCOD", "TCOB", "TCWB"],
+  },
+  FVWD: {
+    representativeQuote: "交易达成。",
+    similarTypes: ["TVOD", "FVOB", "FCOD"],
+    oppositeTypes: ["TCWB", "TCWD", "FCWB"],
+  },
+  TCOB: {
+    representativeQuote: "要么跪着生，要么站着死。",
+    similarTypes: ["TCOD", "FCOB", "TVOB"],
+    oppositeTypes: ["FCWD", "TVWD", "FVWB"],
+  },
+  TCOD: {
+    representativeQuote: "我会把事情做完。",
+    similarTypes: ["TCOB", "TCWB", "FVOD"],
+    oppositeTypes: ["FVWB", "FCWB", "TVWD"],
+  },
+  TCWB: {
+    representativeQuote: "请相信加图索。",
+    similarTypes: ["TCWD", "FCWB", "TCOD"],
+    oppositeTypes: ["FVWD", "TVOB", "FVOB"],
+  },
+  TCWD: {
+    representativeQuote: "Sakura，最好了。",
+    similarTypes: ["TCWB", "FCWD", "TVWD"],
+    oppositeTypes: ["FCOB", "FVWB", "TVOB"],
+  },
+  TVOB: {
+    representativeQuote: "不要靠近龙王。",
+    similarTypes: ["TVOD", "FVOB", "TCOD"],
+    oppositeTypes: ["FCWB", "FCWD", "TCWD"],
+  },
+  TVOD: {
+    representativeQuote: "师兄带你飞。",
+    similarTypes: ["TVOB", "FVWD", "FVOD"],
+    oppositeTypes: ["FCWB", "FCOB", "TCWB"],
+  },
+  TVWB: {
+    representativeQuote: "不许碰她。",
+    similarTypes: ["FVWB", "FCWB", "TVWD"],
+    oppositeTypes: ["TVOB", "TCOB", "FVOB"],
+  },
+  TVWD: {
+    representativeQuote: "你也会记得我吗？",
+    similarTypes: ["TCWD", "FCWD", "TVWB"],
+    oppositeTypes: ["FCOB", "FVWB", "TVOB"],
+  },
+};
+
+export const resultTypes: ResultTypeDefinition[] = baseResultTypes.map(
+  (resultType) => ({
+    ...resultType,
+    ...resultTypeMeta[resultType.code],
+  }),
+);
 
 export const resultTypeByCode: Record<TypeCode, ResultTypeDefinition> = resultTypes.reduce(
   (accumulator, resultType) => {
