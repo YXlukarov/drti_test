@@ -2,38 +2,43 @@
 
 export function ResultHero({ result }: { result: ResultTypeDefinition }) {
   return (
-    <section
-      className="ritual-panel hero-reveal overflow-hidden px-6 py-7 sm:px-8"
-      style={{
-        backgroundImage:
-          "linear-gradient(180deg, rgba(14,18,28,0.92) 0%, rgba(8,10,16,0.88) 100%), url('/textures/gold-crack.svg'), url('/textures/blood-halo.svg')",
-        backgroundSize: "cover, cover, cover",
-        backgroundPosition: "center, center, center top",
-      }}
-    >
-      <div className="flex flex-wrap items-center gap-3 text-[color:var(--gold-bright)]/76">
-        <p className="ritual-display text-xs tracking-[0.4em]">Cassell Sealed Archive</p>
-        <span className="h-px flex-1 min-w-10 bg-[color:var(--line)]" />
-        <p className="text-sm tracking-[0.24em] text-zinc-300">人格型号</p>
+    <section className="ritual-panel panel-tree hero-reveal overflow-hidden px-6 py-8 text-center sm:px-8 sm:py-10">
+      <p className="ritual-display text-xs tracking-[0.4em] text-[color:var(--gold-bright)]/78">
+        Cassell Sealed Archive
+      </p>
+      <p className="mt-4 text-sm tracking-[0.24em] text-zinc-300">
+        你的龙族人格是
+      </p>
+
+      <div className="mx-auto mt-5 max-w-3xl">
+        <h1 className="text-[2.5rem] font-semibold leading-[1.06] text-zinc-50 sm:text-[3.5rem]">
+          {result.representativeCharacter}
+        </h1>
+        <p className="mt-4 ritual-display text-[1.05rem] font-bold tracking-[0.18em] text-[color:var(--gold-bright)] sm:text-[1.22rem]">
+          {result.code} - {result.name}
+        </p>
+        <p className="mt-4 text-base leading-8 text-zinc-200 sm:text-lg">
+          {result.tagline}
+        </p>
       </div>
 
-      <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="min-w-0">
-          <p className="ritual-display text-[2.8rem] leading-none font-bold text-[color:var(--gold-bright)] sm:text-[4.2rem]">
-            {result.code}
-          </p>
+      <div className="mx-auto mt-7 max-w-2xl">
+        <div className="flex items-center gap-4 text-[color:var(--gold-bright)]/65">
+          <span className="h-px flex-1 bg-[color:var(--line)]" />
+          <span className="ritual-display text-xs tracking-[0.38em]">角色代表性台词</span>
+          <span className="h-px flex-1 bg-[color:var(--line)]" />
         </div>
-        <div className="min-w-0 lg:max-w-[52%]">
-          <h1 className="text-[2rem] font-semibold leading-[1.2] text-zinc-50 sm:text-[2.4rem]">
-            {result.name}
-          </h1>
-          <p className="mt-3 text-base leading-8 text-zinc-200 sm:text-lg">
-            {result.tagline}
-          </p>
+        <blockquote className="mt-5 text-lg leading-9 text-zinc-100 sm:text-[1.35rem] sm:leading-10">
+          “{result.representativeQuote}”
+        </blockquote>
+        <div className="mt-5 flex items-center gap-4 text-[color:var(--gold-bright)]/65">
+          <span className="h-px flex-1 bg-[color:var(--line)]" />
+          <span className="ritual-display text-xs tracking-[0.38em]">核心气质</span>
+          <span className="h-px flex-1 bg-[color:var(--line)]" />
         </div>
       </div>
 
-      <div className="mt-7 space-y-4 text-base leading-8 text-zinc-200 sm:text-[1.05rem]">
+      <div className="mx-auto mt-6 max-w-3xl space-y-4 text-base leading-8 text-zinc-200 sm:text-[1.05rem]">
         {result.summary.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}

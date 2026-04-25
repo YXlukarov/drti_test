@@ -28,6 +28,18 @@ describe("TestShell", () => {
     expect(nextButton).toBeEnabled();
   });
 
+  it("renders rounded answer cards with the option id and text in one row", () => {
+    render(<TestShell />);
+
+    const option = screen.getByRole("button", {
+      name: "选择 A：直接上前控场，让大家先听我的",
+    });
+
+    expect(option.className).toContain("rounded");
+    expect(option.querySelector(".flex")).not.toBeNull();
+    expect(option.textContent).toContain("A直接上前控场，让大家先听我的");
+  });
+
   it("auto-advances after selecting an answer before question 24", async () => {
     vi.useFakeTimers();
 

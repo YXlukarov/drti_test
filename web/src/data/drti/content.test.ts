@@ -15,4 +15,27 @@ describe("DRTI content", () => {
       true,
     );
   });
+
+  it("gives every result type a quote and exactly three related types", () => {
+    expect(
+      resultTypes.every(
+        (result) =>
+          result.representativeQuote.length > 0 &&
+          result.similarTypes.length === 3 &&
+          result.oppositeTypes.length === 3,
+      ),
+    ).toBe(true);
+  });
+
+  it("only references valid type codes in related type lists", () => {
+    const codes = new Set(resultTypes.map((result) => result.code));
+
+    expect(
+      resultTypes.every((result) =>
+        [...result.similarTypes, ...result.oppositeTypes].every((code) =>
+          codes.has(code),
+        ),
+      ),
+    ).toBe(true);
+  });
 });
