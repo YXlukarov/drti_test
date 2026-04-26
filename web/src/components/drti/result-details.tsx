@@ -23,7 +23,7 @@ export function ResultDetails({ result }: { result: ResultTypeDefinition }) {
           ["社交风格", result.socialStyle],
           ["恋爱风格", result.romanceStyle],
         ].map(([label, value]) => (
-          <div key={label} className="ritual-panel panel-tree rounded-[1.6rem] px-5 py-4">
+          <div key={label} className="ritual-panel panel-tree-top rounded-[1.6rem] px-5 py-4">
             <dt className="ritual-display text-xs tracking-[0.34em] text-[color:var(--gold-bright)]/72">
               {label}
             </dt>

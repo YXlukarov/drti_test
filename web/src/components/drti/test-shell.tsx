@@ -130,18 +130,18 @@ export function TestShell({
           </div>
         </div>
 
-        <div className="mt-5 flex-1 ritual-panel px-5 py-7 sm:px-6 sm:py-8">
+        <div className="mt-5 ritual-panel px-5 py-7 sm:px-6 sm:py-8">
           <p className="ritual-display text-xs tracking-[0.38em] text-[color:var(--gold-bright)]/72">
             龙血问卷 / 当前题组 {question.module}
           </p>
           <h1 className="mt-5 text-[1.9rem] font-semibold leading-[1.35] text-zinc-50 sm:text-[2.15rem]">
             {question.prompt}
           </h1>
-          <p className="mt-4 text-base leading-8 text-zinc-300">
+          <p className="mt-4 text-[1.02rem] leading-8 text-zinc-300 sm:text-lg">
             选择最贴近你直觉的一项。前 23 题会自动进入下一题，最后一题由你手动确认结果。
           </p>
 
-          <div className="mt-8 space-y-4">
+          <div className="mt-6 space-y-2.5">
             {question.options.map((option) => (
               <AnswerOption
                 key={option.id}

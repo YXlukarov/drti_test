@@ -121,6 +121,15 @@ a:active {
   background-position: center, center, center;
 }
 
+.panel-tree-top {
+  background-image:
+    linear-gradient(180deg, rgba(13, 17, 27, 0.92) 0%, rgba(9, 12, 19, 0.84) 100%),
+    var(--world-tree),
+    var(--noise);
+  background-size: cover, cover, cover;
+  background-position: center, center top, center;
+}
+
 .ritual-display {
   font-family: var(--font-drti-display), "Arial Narrow", Impact, sans-serif;
   letter-spacing: 0.08em;

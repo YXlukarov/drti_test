@@ -5,7 +5,13 @@ import { toPng } from "html-to-image";
 
 import { buildPosterFileName, DRTI_EXPORT_POSTER_ID } from "@/lib/drti/poster";
 
-export function PosterActions({ code }: { code: string }) {
+export function PosterActions({
+  code,
+  className = "",
+}: {
+  code: string;
+  className?: string;
+}) {
   const [error, setError] = useState<string | null>(null);
 
   async function handleGeneratePoster() {
@@ -19,7 +25,7 @@ export function PosterActions({ code }: { code: string }) {
     try {
       const dataUrl = await toPng(node, {
         cacheBust: true,
-        pixelRatio: 2,
+        pixelRatio: 1,
         backgroundColor: "#090b11",
       });
       const link = document.createElement("a");
@@ -33,10 +39,10 @@ export function PosterActions({ code }: { code: string }) {
   }
 
   return (
-    <div className="space-y-3">
+    <div className={["space-y-3", className].join(" ").trim()}>
       <button
         type="button"
-        className="h-14 w-full rounded-[1.4rem] border border-[color:var(--gold)] bg-[color:var(--blood-soft)] px-5 text-base font-semibold text-[color:var(--gold-bright)]"
+        className="h-14 w-full rounded-[1.2rem] border border-[color:var(--gold)] bg-[color:var(--blood-soft)] px-5 text-base font-semibold text-[color:var(--gold-bright)]"
         onClick={handleGeneratePoster}
       >
         生成档案海报

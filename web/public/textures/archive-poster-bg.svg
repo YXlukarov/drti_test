@@ -1,0 +1,58 @@
+<svg width="720" height="1080" viewBox="0 0 720 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="1080" fill="#090B10"/>
+  <rect width="720" height="1080" fill="url(#bg)"/>
+  <rect x="24" y="24" width="672" height="1032" rx="28" stroke="url(#frame)" stroke-opacity="0.55"/>
+  <rect x="40" y="40" width="640" height="1000" rx="22" stroke="#A98B58" stroke-opacity="0.12"/>
+  <path d="M78 114H642" stroke="#D8BC89" stroke-opacity="0.18"/>
+  <path d="M78 964H642" stroke="#D8BC89" stroke-opacity="0.16"/>
+  <g opacity="0.12">
+    <circle cx="360" cy="320" r="176" stroke="#D4B37A" stroke-width="1.5"/>
+    <circle cx="360" cy="320" r="142" stroke="#D4B37A" stroke-width="1.2"/>
+    <circle cx="360" cy="320" r="104" stroke="#D4B37A" stroke-width="1"/>
+    <path d="M360 168V472" stroke="#E3C992" stroke-width="1.3"/>
+    <path d="M208 320H512" stroke="#E3C992" stroke-width="1.3"/>
+    <path d="M252 212L468 428" stroke="#E3C992" stroke-width="1"/>
+    <path d="M468 212L252 428" stroke="#E3C992" stroke-width="1"/>
+  </g>
+  <g opacity="0.08">
+    <path d="M126 786C172 744 228 726 278 728C334 730 372 764 426 768C478 772 534 754 592 712" stroke="#E4C68F" stroke-width="1.2"/>
+    <path d="M136 816C202 794 248 794 300 806C356 820 402 850 460 850C520 850 560 824 608 786" stroke="#E4C68F" stroke-width="1"/>
+    <path d="M122 856C188 856 226 872 288 892C346 910 414 920 488 906C542 896 586 874 620 844" stroke="#E4C68F" stroke-width="1"/>
+  </g>
+  <g opacity="0.06">
+    <path d="M100 180C168 146 254 122 356 120C460 118 550 144 620 190" stroke="#F0D8A8" stroke-width="0.9"/>
+    <path d="M100 212C178 184 258 170 358 170C454 170 544 184 620 218" stroke="#F0D8A8" stroke-width="0.8"/>
+  </g>
+  <g opacity="0.1">
+    <path d="M94 540C136 518 180 510 226 514C270 518 308 540 352 550C402 562 452 558 498 546C548 534 592 514 626 488" stroke="#CFAE73" stroke-width="1"/>
+    <path d="M104 570C154 548 206 540 254 548C300 556 338 578 386 586C438 594 492 588 542 570C578 558 610 538 632 520" stroke="#CFAE73" stroke-width="0.8"/>
+  </g>
+  <rect x="84" y="118" width="552" height="330" rx="24" fill="url(#heroFade)"/>
+  <rect x="84" y="504" width="552" height="170" rx="22" fill="url(#middleFade)"/>
+  <rect x="84" y="704" width="552" height="250" rx="24" fill="url(#bottomFade)"/>
+  <defs>
+    <linearGradient id="bg" x1="360" y1="0" x2="360" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#11131A"/>
+      <stop offset="0.28" stop-color="#0D1016"/>
+      <stop offset="0.62" stop-color="#090C12"/>
+      <stop offset="1" stop-color="#090A10"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="82" y1="52" x2="642" y2="1012" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3DDAE"/>
+      <stop offset="0.55" stop-color="#9D7D48"/>
+      <stop offset="1" stop-color="#E4C992"/>
+    </linearGradient>
+    <linearGradient id="heroFade" x1="360" y1="118" x2="360" y2="448" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#171A21" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#171A21" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="middleFade" x1="360" y1="504" x2="360" y2="674" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#15181E" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#15181E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="360" y1="704" x2="360" y2="954" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#181A20" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#181A20" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+</svg>

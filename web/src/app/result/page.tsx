@@ -41,13 +41,17 @@ export default async function ResultPage({
         <RelatedTypes title="与你相似的人格" codes={result.similarTypes} />
         <RelatedTypes title="与你反面的人格" codes={result.oppositeTypes} />
         <ArchivePoster result={result} />
-        <PosterActions code={result.code} />
-        <Link
-          href="/test"
-          className="inline-flex h-12 items-center justify-center rounded-[1.2rem] border border-zinc-700 px-4 text-base text-zinc-200"
-        >
-          重新测试
-        </Link>
+        <section className="ritual-panel panel-tree-top rounded-[1.6rem] px-4 py-4">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <PosterActions code={result.code} className="sm:col-span-1" />
+            <Link
+              href="/test"
+              className="inline-flex h-14 items-center justify-center rounded-[1.2rem] border border-zinc-700 bg-[rgba(10,12,19,0.9)] px-4 text-base text-zinc-200"
+            >
+              重新测试
+            </Link>
+          </div>
+        </section>
       </div>
     </main>
   );

@@ -25,7 +25,7 @@ export function ResultHero({ result }: { result: ResultTypeDefinition }) {
       <div className="mx-auto mt-7 max-w-2xl">
         <div className="flex items-center gap-4 text-[color:var(--gold-bright)]/65">
           <span className="h-px flex-1 bg-[color:var(--line)]" />
-          <span className="ritual-display text-xs tracking-[0.38em]">角色代表性台词</span>
+          <span className="ritual-display text-xs tracking-[0.38em]">人物印象摘录</span>
           <span className="h-px flex-1 bg-[color:var(--line)]" />
         </div>
         <blockquote className="mt-5 text-lg leading-9 text-zinc-100 sm:text-[1.35rem] sm:leading-10">

@@ -40,6 +40,22 @@ describe("TestShell", () => {
     expect(option.textContent).toContain("A直接上前控场，让大家先听我的");
   });
 
+  it("renders options in a natural stack with fixed-height cards", () => {
+    render(<TestShell />);
+
+    const promptPanel = screen
+      .getByText("龙血问卷 / 当前题组 A")
+      .closest("div");
+    const option = screen.getByRole("button", {
+      name: "选择 A：直接上前控场，让大家先听我的",
+    });
+
+    const container = option.parentElement;
+    expect(promptPanel?.className).not.toContain("flex-1");
+    expect(container).toHaveClass("space-y-2.5");
+    expect(option.className).toContain("min-h-[4.9rem]");
+  });
+
   it("auto-advances after selecting an answer before question 24", async () => {
     vi.useFakeTimers();
 

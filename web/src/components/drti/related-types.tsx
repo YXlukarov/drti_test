@@ -27,16 +27,13 @@ export function RelatedTypes({
             <Link
               key={code}
               href={`/result?code=${code}`}
-              className="ritual-panel panel-tree block rounded-[1.75rem] px-5 py-5 hover:border-[color:var(--gold)]/70"
+              className="ritual-panel panel-tree-top block rounded-[1.75rem] px-5 py-5 hover:border-[color:var(--gold)]/70"
             >
-              <p className="ritual-display text-sm font-bold tracking-[0.26em] text-[color:var(--gold-bright)]">
-                {related.code}
-              </p>
               <h3 className="mt-3 text-xl font-semibold text-zinc-50">
-                {related.name}
-              </h3>
-              <p className="mt-2 text-sm tracking-[0.22em] text-zinc-400">
                 {related.representativeCharacter}
+              </h3>
+              <p className="mt-2 ritual-display text-xs tracking-[0.22em] text-[color:var(--gold-bright)]/76">
+                {related.code} - {related.name}
               </p>
               <p className="mt-4 text-sm leading-7 text-zinc-200">
                 {related.tagline}
