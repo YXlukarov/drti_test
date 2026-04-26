@@ -12,10 +12,10 @@
   --panel: rgba(9, 13, 22, 0.76);
   --panel-strong: rgba(8, 10, 16, 0.9);
   --line: rgba(210, 171, 108, 0.28);
-  --noise: url("/textures/obsidian-scale.svg");
-  --halo: url("/textures/blood-halo.svg");
-  --crack: url("/textures/gold-crack.svg");
-  --world-tree: url("/textures/world-tree-lineart.png");
+  --noise: none;
+  --halo: none;
+  --crack: none;
+  --world-tree: none;
 }
 
 @theme inline {

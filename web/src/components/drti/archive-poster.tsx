@@ -1,17 +1,18 @@
 ﻿import { posterCopyByType } from "@/data/drti";
 import { DRTI_EXPORT_POSTER_ID } from "@/lib/drti/poster";
+import { withBasePath } from "@/lib/site";
 import type { ResultTypeDefinition } from "@/types/drti";
 
 const exportPosterStyle = {
   backgroundImage:
-    "linear-gradient(180deg, rgba(7,8,12,0.94) 0%, rgba(7,9,14,0.9) 34%, rgba(7,8,12,0.92) 100%), url('/textures/archive-poster-bg.svg')",
+    `linear-gradient(180deg, rgba(7,8,12,0.94) 0%, rgba(7,9,14,0.9) 34%, rgba(7,8,12,0.92) 100%), url('${withBasePath("/textures/archive-poster-bg.svg")}')`,
   backgroundSize: "cover, cover",
   backgroundPosition: "center, center",
 } as const;
 
 const previewPosterStyle = {
   backgroundImage:
-    "linear-gradient(180deg, rgba(8,11,18,0.98) 0%, rgba(8,11,18,0.96) 34%, rgba(8,11,18,0.95) 65%, rgba(8,11,18,0.96) 100%), url('/textures/world-tree-lineart.png')",
+    `linear-gradient(180deg, rgba(8,11,18,0.98) 0%, rgba(8,11,18,0.96) 34%, rgba(8,11,18,0.95) 65%, rgba(8,11,18,0.96) 100%), url('${withBasePath("/textures/world-tree-lineart.png")}')`,
   backgroundSize: "cover, 108% auto",
   backgroundPosition: "center, center top",
 } as const;

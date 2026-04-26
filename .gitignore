@@ -1,4 +1,5 @@
 .worktrees/
+web.premerge-backup-*/
 web/node_modules
 web/.next
 web/coverage
