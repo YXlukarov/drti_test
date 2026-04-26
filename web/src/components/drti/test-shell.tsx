@@ -131,33 +131,35 @@ export function TestShell({
         </div>
 
         <div className="mt-5 ritual-panel px-5 py-7 sm:px-6 sm:py-8">
-          <p className="ritual-display text-xs tracking-[0.38em] text-[color:var(--gold-bright)]/72">
-            龙血问卷 / 当前题组 {question.module}
-          </p>
-          <h1 className="mt-5 text-[1.9rem] font-semibold leading-[1.35] text-zinc-50 sm:text-[2.15rem]">
-            {question.prompt}
-          </h1>
-          <p className="mt-4 text-[1.02rem] leading-8 text-zinc-300 sm:text-lg">
-            选择最贴近你直觉的一项。前 23 题会自动进入下一题，最后一题由你手动确认结果。
-          </p>
+          <div key={question.id} className="question-shift">
+            <p className="ritual-display text-xs tracking-[0.38em] text-[color:var(--gold-bright)]/72">
+              龙血问卷 / 当前题组 {question.module}
+            </p>
+            <h1 className="mt-5 text-[1.9rem] font-semibold leading-[1.35] text-zinc-50 sm:text-[2.15rem]">
+              {question.prompt}
+            </h1>
+            <p className="mt-4 text-[1.02rem] leading-8 text-zinc-300 sm:text-lg">
+              选中后会自动进入下一题，最后一题需要手动确认结果。
+            </p>
 
-          <div className="mt-6 space-y-2.5">
-            {question.options.map((option) => (
-              <AnswerOption
-                key={option.id}
-                id={option.id}
-                text={option.text}
-                selected={selected === option.id}
-                onSelect={() => handleSelect(option.id)}
-              />
-            ))}
+            <div className="mt-6 space-y-2.5">
+              {question.options.map((option) => (
+                <AnswerOption
+                  key={option.id}
+                  id={option.id}
+                  text={option.text}
+                  selected={selected === option.id}
+                  onSelect={() => handleSelect(option.id)}
+                />
+              ))}
+            </div>
           </div>
         </div>
 
         <div className="sticky bottom-0 mt-6 flex gap-3 bg-[linear-gradient(180deg,rgba(8,10,16,0),rgba(8,10,16,0.98)_30%)] py-4 backdrop-blur-sm">
           <button
             type="button"
-            className="h-14 flex-1 border border-zinc-800 bg-[rgba(10,12,19,0.88)] text-base text-zinc-200 disabled:opacity-45"
+            className="h-14 flex-1 rounded-[1.1rem] border border-zinc-800 bg-[rgba(10,12,19,0.88)] text-base text-zinc-200 disabled:opacity-45"
             disabled={currentQuestionId === 1}
             onClick={() => {
               clearPendingAdvance();
@@ -168,11 +170,11 @@ export function TestShell({
           </button>
           <button
             type="button"
-            className="h-14 flex-1 border border-[color:var(--gold)] bg-[color:var(--blood-soft)] text-base font-semibold text-[color:var(--gold-bright)] disabled:cursor-not-allowed disabled:border-zinc-800 disabled:bg-[rgba(10,12,19,0.88)] disabled:text-zinc-500"
+            className="h-14 flex-1 rounded-[1.1rem] border border-[color:var(--gold)] bg-[color:var(--blood-soft)] text-base font-semibold text-[color:var(--gold-bright)] disabled:cursor-not-allowed disabled:border-zinc-800 disabled:bg-[rgba(10,12,19,0.88)] disabled:text-zinc-500"
             disabled={!isQuestionAnswered(answers, currentQuestionId)}
             onClick={handleNext}
           >
-            {isLastQuestion ? "查看结果" : selected ? "即将进入下一题" : "下一题"}
+            {isLastQuestion ? "查看结果" : "下一题"}
           </button>
         </div>
       </section>

@@ -16,6 +16,30 @@ describe("DRTI content", () => {
     );
   });
 
+  it("uses non-empty prompts and unique option copy within each question", () => {
+    expect(
+      questions.every((question) => {
+        const optionTexts = question.options.map((option) => option.text.trim());
+
+        return (
+          question.prompt.trim().length > 0 &&
+          optionTexts.every((text) => text.length > 0) &&
+          new Set(optionTexts).size === optionTexts.length
+        );
+      }),
+    ).toBe(true);
+  });
+
+  it("mixes dragon-raja conflict scenes with study, daily life, and relationship contexts", () => {
+    const mixedContextPrompts = questions.filter((question) =>
+      /(教授|期末|作业|图书馆|社团|宿舍|课堂|群聊|周末|室友|喜欢的人)/.test(
+        question.prompt,
+      ),
+    );
+
+    expect(mixedContextPrompts.length).toBeGreaterThanOrEqual(8);
+  });
+
   it("gives every result type a quote and exactly three related types", () => {
     expect(
       resultTypes.every(

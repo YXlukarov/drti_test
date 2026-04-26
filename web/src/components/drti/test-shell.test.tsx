@@ -21,23 +21,42 @@ describe("TestShell", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: "选择 A：直接上前控场，让大家先听我的",
+        name: "选择 A：先走到前面把场子定住",
       }),
     );
 
     expect(nextButton).toBeEnabled();
   });
 
+  it("keeps the next button label stable before auto-advancing", () => {
+    vi.useFakeTimers();
+
+    render(<TestShell />);
+
+    act(() => {
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: "选择 A：先走到前面把场子定住",
+        }),
+      );
+    });
+
+    expect(screen.getByRole("button", { name: "下一题" })).toBeEnabled();
+    expect(
+      screen.queryByRole("button", { name: "即将进入下一题" }),
+    ).not.toBeInTheDocument();
+  });
+
   it("renders rounded answer cards with the option id and text in one row", () => {
     render(<TestShell />);
 
     const option = screen.getByRole("button", {
-      name: "选择 A：直接上前控场，让大家先听我的",
+      name: "选择 A：先走到前面把场子定住",
     });
 
     expect(option.className).toContain("rounded");
     expect(option.querySelector(".flex")).not.toBeNull();
-    expect(option.textContent).toContain("A直接上前控场，让大家先听我的");
+    expect(option.textContent).toContain("A先走到前面把场子定住");
   });
 
   it("renders options in a natural stack with fixed-height cards", () => {
@@ -47,7 +66,7 @@ describe("TestShell", () => {
       .getByText("龙血问卷 / 当前题组 A")
       .closest("div");
     const option = screen.getByRole("button", {
-      name: "选择 A：直接上前控场，让大家先听我的",
+      name: "选择 A：先走到前面把场子定住",
     });
 
     const container = option.parentElement;
@@ -64,7 +83,7 @@ describe("TestShell", () => {
     act(() => {
       fireEvent.click(
         screen.getByRole("button", {
-          name: "选择 A：直接上前控场，让大家先听我的",
+          name: "选择 A：先走到前面把场子定住",
         }),
       );
       vi.advanceTimersByTime(200);
@@ -141,7 +160,7 @@ describe("TestShell", () => {
     act(() => {
       fireEvent.click(
         screen.getByRole("button", {
-          name: "选择 A：直接上前控场，让大家先听我的",
+          name: "选择 A：先走到前面把场子定住",
         }),
       );
       vi.advanceTimersByTime(200);
@@ -155,12 +174,21 @@ describe("TestShell", () => {
     act(() => {
       fireEvent.click(
         screen.getByRole("button", {
-          name: "选择 B：先不露面，绕到关键位置再出手",
+          name: "选择 B：先绕侧翼找最好的切口",
         }),
       );
       vi.advanceTimersByTime(200);
     });
 
     expect(screen.getByText("2 / 24")).toBeInTheDocument();
+  });
+
+  it("shows a fixed next label until the final question", () => {
+    render(<TestShell />);
+
+    expect(screen.getByRole("button", { name: "下一题" })).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "查看结果" }),
+    ).not.toBeInTheDocument();
   });
 });

@@ -17,9 +17,9 @@ export function AnswerOption({
       aria-label={`选择 ${id}：${text}`}
       onClick={onSelect}
       className={[
-        "w-full min-h-[4.9rem] rounded-[1.25rem] border px-5 py-3.5 text-left",
+        "w-full min-h-[4.9rem] rounded-[1.25rem] border px-5 py-3.5 text-left option-card",
         selected
-          ? "option-hit border-[color:var(--gold)] bg-[linear-gradient(180deg,rgba(124,22,39,0.34),rgba(21,17,24,0.92))] text-zinc-50 shadow-[0_18px_40px_rgba(124,22,39,0.18)]"
+          ? "option-hit border-[color:var(--gold-bright)] bg-[linear-gradient(180deg,rgba(124,22,39,0.34),rgba(21,17,24,0.92))] text-zinc-50 shadow-[0_18px_40px_rgba(124,22,39,0.18)]"
           : "border-[color:var(--line)] bg-[rgba(12,16,25,0.86)] text-zinc-100 hover:border-[color:var(--gold)]/60 hover:bg-[rgba(18,22,33,0.94)]",
       ].join(" ")}
     >
